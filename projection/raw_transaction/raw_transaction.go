@@ -190,10 +190,10 @@ func (projection *RawTransaction) HandleEvents(height int64, events []event_enti
 
 	totalTxs := int64(len(txs))
 	if err := rawTransactionsTotalView.Increment("-", totalTxs); err != nil {
-		return fmt.Errorf("error incremnting total transactions: %w", err)
+		return fmt.Errorf("error incrementing total transactions: %w", err)
 	}
 	if err := rawTransactionsTotalView.Set(strconv.FormatInt(height, 10), totalTxs); err != nil {
-		return fmt.Errorf("error setting total blcok transactions: %w", err)
+		return fmt.Errorf("error setting total block transactions: %w", err)
 	}
 
 	if err := UpdateLastHandledEventHeight(projection, rdbTxHandle, height); err != nil {

@@ -1025,12 +1025,12 @@ func (projection *AccountMessage) HandleEvents(height int64, events []event_enti
 			}
 
 			if err := accountMessagesTotalView.Increment(fmt.Sprintf("%s:-", involvedAccount), 1); err != nil {
-				return fmt.Errorf("error incremnting total account message of account: %w", err)
+				return fmt.Errorf("error incrementing total account message of account: %w", err)
 			}
 			if err := accountMessagesTotalView.Increment(
 				fmt.Sprintf("%s:%s", involvedAccount, accountMessage.Row.MessageType), 1,
 			); err != nil {
-				return fmt.Errorf("error incremnting total account message of account: %w", err)
+				return fmt.Errorf("error incrementing total account message of account: %w", err)
 			}
 			deduplicatedAccounts = append(deduplicatedAccounts, involvedAccount)
 			insertedAccounts[involvedAccount] = true
