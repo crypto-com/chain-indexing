@@ -111,7 +111,7 @@ func (validatorActivitiesView *ValidatorActivitiesView) InsertAll(validatorActiv
 		if pendingRowCount == 500 || i+1 == validatorActivityCount {
 			sql, sqlArgs, err := stmtBuilder.ToSql()
 			if err != nil {
-				return fmt.Errorf("error building valiator activity insertion sql: %v: %w", err, rdb.ErrBuildSQLStmt)
+				return fmt.Errorf("error building validator activity insertion sql: %v: %w", err, rdb.ErrBuildSQLStmt)
 			}
 
 			result, err := validatorActivitiesView.rdb.Exec(sql, sqlArgs...)
